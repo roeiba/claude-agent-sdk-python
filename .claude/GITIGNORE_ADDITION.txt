@@ -1,0 +1,5 @@
+# Add this line to your .gitignore file:
+
+.claude/settings.local.json
+
+# This allows local overrides of settings.json without committing personal configurations
