@@ -1,8 +1,9 @@
 ---
 name: debugger
-description: Python debugging specialist for async SDK code. Investigates errors, test failures, type checking issues, and runtime bugs. Use when encountering any errors or unexpected behavior.
+description: Python debugging specialist for async SDK code. Investigates errors, test failures, type checking issues, and runtime bugs. Use proactively when encountering any errors or unexpected behavior.
 tools: Read, Edit, Bash, Grep, Glob
 model: sonnet
+permissionMode: default
 ---
 
 # Debugger - Claude Agent SDK Specialist

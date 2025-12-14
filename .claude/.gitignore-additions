@@ -1,0 +1,11 @@
+# Claude Code local settings
+# Add these lines to your project's .gitignore
+
+# Local Claude Code settings (for user-specific overrides)
+.claude/settings.local.json
+
+# Claude Code session files
+.claude/sessions/
+
+# Claude Code cache
+.claude/cache/
