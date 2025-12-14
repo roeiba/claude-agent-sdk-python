@@ -1,8 +1,9 @@
 ---
 name: code-reviewer
-description: Expert code reviewer for Python SDK code. Reviews for type safety, async patterns, PEP 8 compliance, and SDK best practices. Use after writing or modifying any Python code.
+description: Expert code reviewer for Python SDK code. Reviews for type safety, async patterns, PEP 8 compliance, and SDK best practices. Use proactively after writing or modifying any Python code.
 tools: Read, Grep, Glob, Bash
 model: sonnet
+permissionMode: default
 ---
 
 # Code Reviewer - Claude Agent SDK Specialist

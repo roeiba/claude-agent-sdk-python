@@ -6,40 +6,74 @@
       "Edit",
       "Grep",
       "Glob",
-      "Bash"
+      "Bash",
+      "TodoWrite",
+      "WebSearch",
+      "WebFetch"
     ],
     "deny": []
   },
   "hooks": {
+    "SessionStart": [
+      {
+        "type": "prompt",
+        "prompt": "Welcome to Claude Agent SDK Python project! Remember:\n\n✓ Use strict type hints (mypy strict mode)\n✓ Follow async patterns (await all coroutines)\n✓ Use pytest-asyncio for tests\n✓ Run ruff + mypy before committing\n✓ Python 3.10+ compatibility required\n\nKey commands:\n- `make test` or `python -m pytest tests/`\n- `make lint` or `python -m ruff check src/ tests/ --fix`\n- `make type-check` or `python -m mypy src/`"
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Write|Edit",
         "type": "prompt",
-        "prompt": "Before modifying code, ensure:\n1. Type hints are present\n2. Changes follow PEP 8\n3. Ruff/mypy will pass\n\nRespond with 'PROCEED' if ready."
+        "prompt": "Before modifying Python files, verify:\n\n1. ✓ All functions have complete type hints (params + return)\n2. ✓ Async functions use 'async def' and 'await' correctly\n3. ✓ No blocking I/O in async functions\n4. ✓ Imports are organized (stdlib, third-party, first-party)\n5. ✓ Using pathlib for file operations (not os.path)\n6. ✓ Code follows PEP 8 (line length ≤ 88)\n7. ✓ Error handling uses specific exceptions\n\nRespond 'PROCEED' if ready, or explain what you'll change."
+      },
+      {
+        "matcher": "Bash",
+        "type": "command",
+        "command": "echo '[Pre-Bash Hook] Executing: $TOOL_INPUT' >> /tmp/claude-bash-audit.log 2>/dev/null || true"
       }
     ],
     "PostToolUse": [
       {
         "matcher": "Write|Edit",
         "type": "command",
-        "command": "python -m ruff check --fix --quiet \"$FILE_PATH\" 2>/dev/null || true"
+        "command": "if [[ \"$FILE_PATH\" == *.py ]]; then python -m ruff check --fix --quiet \"$FILE_PATH\" 2>/dev/null || true; fi"
       },
       {
         "matcher": "Write|Edit",
         "type": "command",
-        "command": "python -m ruff format --quiet \"$FILE_PATH\" 2>/dev/null || true"
-      }
-    ],
-    "SessionStart": [
+        "command": "if [[ \"$FILE_PATH\" == *.py ]]; then python -m ruff format --quiet \"$FILE_PATH\" 2>/dev/null || true; fi"
+      },
       {
+        "matcher": "Write|Edit",
         "type": "prompt",
-        "prompt": "Remember: This is the Claude Agent SDK Python project. Always use type hints, follow strict mypy rules, and maintain async patterns. Use pytest-asyncio for tests."
+        "prompt": "File modified. Consider:\n1. Have you written tests for this code?\n2. Will this pass mypy type checking?\n3. Does this maintain backward compatibility?"
       }
     ]
   },
   "env": {
     "PROJECT_NAME": "claude-agent-sdk",
     "PYTHON_VERSION": "3.10+",
-    "RUFF_OUTPUT_FORMAT": "concise"
-  }
+    "RUFF_OUTPUT_FORMAT": "concise",
+    "PYTHONPATH": "src",
+    "PYTEST_ASYNCIO_MODE": "auto"
+  },
+  "mcpServers": {
+    "filesystem": {
+      "comment": "Example MCP server configuration for filesystem access",
+      "disabled": true,
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"]
+    }
+  },
+  "memory": {
+    "maxContextSize": 200000,
+    "prioritizeRecent": true,
+    "includeSystemPrompts": true
+  },
+  "rules": [
+    ".claude/rules/type-safety.md",
+    ".claude/rules/async-patterns.md",
+    ".claude/rules/testing.md"
+  ]
 }

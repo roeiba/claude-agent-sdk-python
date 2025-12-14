@@ -1,8 +1,9 @@
 ---
 name: test-writer
-description: Expert test writer for Python SDK code. Creates comprehensive pytest tests with async support. Use when writing new features or when test coverage is needed.
+description: Expert test writer for Python SDK code. Creates comprehensive pytest tests with async support. Use proactively when writing new features or when test coverage is needed.
 tools: Read, Write, Edit, Bash, Grep, Glob
 model: sonnet
+permissionMode: acceptEdits
 ---
 
 # Test Writer - Claude Agent SDK Specialist
